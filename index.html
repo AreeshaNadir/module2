@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <title>Signup</title>
+
+  <style>
+   
+
+    body{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top left, rgba(79,70,229,0.35), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(34,211,238,0.35), transparent 40%),
+    linear-gradient(135deg, #eef2ff, #f8fafc);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* container ko card bana diya */
+.container{
+  max-width: 420px;
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(79,70,229,0.25);
+}
+
+/* heading styling */
+.container h3{
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+/* labels */
+.form-label{
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* inputs */
+.form-control{
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+}
+
+.form-control:focus{
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 0.15rem rgba(79,70,229,0.3);
+}
+
+/* signup button */
+.btn-primary{
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border: none;
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(79,70,229,0.45);
+}
+
+/* login link */
+.container a{
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-decoration: none;
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.container a:hover{
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+        <h3>Signup</h3>
+    <form id="myForm">
+        <div class="mb-3">
+    <label for="name" class="form-label">username</label>
+    <input type="text" class="form-control" id="name" aria-describedby="emailHelp">
+    
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+    
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Signup</button>
+    <a href="./login.html">login here</a>
+</form>
+</div>
+
+  <script type="module" src="signup.js"></script>
+</body>
+</html>

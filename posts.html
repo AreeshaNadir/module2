@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post Modal</title>
+    <link rel="stylesheet" href="style.css">]
+    <style>
+        * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; /* Light background to make modal pop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.modal-container {
+    background-color: white;
+    width: 500px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.header-text h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #333;
+}
+
+.header-text p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.close-icon {
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Input Fields Styling */
+input[type="text"], 
+textarea, 
+.file-input-wrapper {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    background-color: #f4f6f8; /* Light grey background like in image */
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+}
+
+textarea {
+    resize: none;
+}
+
+/* File Input specific style */
+input[type="file"]::file-selector-button {
+    background-color: #e4e6eb;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Placeholder color */
+::placeholder {
+    color: #aaa;
+}
+
+/* Button Styling */
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.publish-btn {
+    background-color: #0c0e1a; /* Dark black/navy color */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.publish-btn:hover {
+    opacity: 0.9;
+}
+#post-display-area {
+    width: 500px;
+    margin: 20px auto;
+}
+
+.post-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn { background: #4CAF50; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+.delete-btn { background: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="modal-container">
+        <div class="modal-header">
+            <div class="header-text">
+                <h2>Create New Post</h2>
+                <p>Share your thoughts with the community</p>
+            
+            </div>
+            <span class="close-icon">&times;</span>
+        </div>
+
+        <form class="post-form">
+            <div class="input-group">
+                <label>Title</label>
+                <input type="text" placeholder="Enter post title">
+            </div>
+
+            <div class="input-group">
+                <label>Image</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-upload">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Content</label>
+                <textarea placeholder="Write your post content..." rows="4"></textarea>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="publish-btn">Publish Post</button>
+
+                <a href="users.html">FEED POST CHECK HERE </a>
+            </div>
+        </form>
+    </div>
+    <script type="module" src="post.js"></script>
+
+</body>
+</html>
