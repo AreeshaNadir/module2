@@ -1,3 +1,4 @@
+
 import supabase from './config.js'
 
 const modal = document.querySelector('.modal-container');

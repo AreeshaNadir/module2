@@ -6,13 +6,13 @@
     <title>Create New Post Modal</title>
     <link rel="stylesheet" href="style.css">]
     <style>
-        * {
+    * {
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f0f2f5; /* Light background to make modal pop */
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,121 +20,145 @@ body {
     margin: 0;
 }
 
+/* Center Modal */
 .modal-container {
-    background-color: white;
-    width: 500px;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    position: relative;
+    background-color: #ffffff;
+    width: 480px;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    animation: fadeIn 0.3s ease;
 }
 
+/* Header */
 .modal-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-bottom: 25px;
 }
 
 .header-text h2 {
     margin: 0;
-    font-size: 1.4rem;
-    color: #333;
+    font-size: 1.5rem;
+    color: #222;
 }
 
 .header-text p {
-    margin: 5px 0 0 0;
+    margin-top: 6px;
     font-size: 0.9rem;
-    color: #777;
+    color: #666;
 }
 
 .close-icon {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     color: #999;
     cursor: pointer;
 }
 
+.close-icon:hover {
+    color: #000;
+}
+
+/* Form Fields */
 .input-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .input-group label {
     display: block;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: #333;
 }
 
-/* Input Fields Styling */
-input[type="text"], 
-textarea, 
-.file-input-wrapper {
+input[type="text"],
+textarea,
+input[type="file"] {
     width: 100%;
-    padding: 12px 15px;
+    padding: 13px 15px;
     border: none;
-    background-color: #f4f6f8; /* Light grey background like in image */
-    border-radius: 10px;
-    font-size: 1rem;
+    border-radius: 12px;
+    background-color: #f1f3f6;
+    font-size: 0.95rem;
     outline: none;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 2px rgba(12, 14, 26, 0.15);
 }
 
 textarea {
     resize: none;
 }
 
-/* File Input specific style */
+/* File Button */
 input[type="file"]::file-selector-button {
-    background-color: #e4e6eb;
+    background-color: #dde1e7;
     border: none;
-    padding: 5px 10px;
-    border-radius: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
     margin-right: 10px;
     cursor: pointer;
     font-weight: 600;
 }
 
-/* Placeholder color */
-::placeholder {
-    color: #aaa;
-}
-
-/* Button Styling */
+/* Button */
 .button-container {
     display: flex;
-    justify-content: flex-end;
-    margin-top: 10px;
+    justify-content: center;
+    margin-top: 25px;
 }
 
 .publish-btn {
-    background-color: #0c0e1a; /* Dark black/navy color */
-    color: white;
-    padding: 12px 25px;
+    background: linear-gradient(135deg, #0c0e1a, #1b1f3a);
+    color: #fff;
+    padding: 12px 32px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .publish-btn:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
-#post-display-area {
-    width: 500px;
-    margin: 20px auto;
+.feed-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #e9ecf8, #f7f9ff);
+    color: #0c0e1a;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
 }
 
-.post-card {
-    background: white;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.feed-link:hover {
+    background: linear-gradient(135deg, #0c0e1a, #1b1f3a);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
 }
 
-.actions {
-    margin-top: 10px;
-    display: flex;
-    gap: 10px;
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .edit-btn { background: #4CAF50; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
@@ -174,7 +198,8 @@ input[type="file"]::file-selector-button {
             <div class="button-container">
                 <button type="submit" class="publish-btn">Publish Post</button>
 
-                <a href="users.html">FEED POST CHECK HERE </a>
+               <a href="users.html" class="feed-link">Feed Posts – Check Here</a>
+
             </div>
         </form>
     </div>
